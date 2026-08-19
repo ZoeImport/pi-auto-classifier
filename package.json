@@ -1,0 +1,34 @@
+{
+  "name": "pi-auto-classifier",
+  "version": "0.1.0",
+  "description": "Auto command classifier & safety gate for Pi Agent — regex-guards only the most irreversible ops, then a model reviews every command for destroy/compliance. Model-first, literal-string aware.",
+  "keywords": [
+    "pi-package",
+    "pi",
+    "security",
+    "safety",
+    "classifier",
+    "command-guard"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./extensions/index.ts"
+  },
+  "files": [
+    "extensions",
+    "README.md",
+    "LICENSE"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions/index.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": ">=0.80.0"
+  },
+  "scripts": {
+    "test": "node --test extensions/index.test.mjs"
+  }
+}
