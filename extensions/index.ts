@@ -56,7 +56,8 @@ const EXTREME: RegExp[] = [
 	// 危险权限
 	/\bchmod\s+-R\s+777\b|\b(?:chmod|chown)\s+(?:[0-7]{4}|777|666|000)\s+\//,
 	// 覆写系统关键文件（真实 > 到系统路径；/dev/null 是安全常见目标，豁免）
-	/(?:>|>>)\s*\/(?:etc\/(?:passwd|shadow|sudoers|fstab|crontab|hosts)|root|usr\/?(?:bin|sbin)|bin|sbin|boot)\/(?!(?:null|zero)\b)/,
+	/(?:>|>>)\s*\/etc\/(?:passwd|shadow|sudoers|fstab|crontab|hosts)\b/, // > /etc/敏感文件
+	/(?:>|>>)\s*\/(?:root|usr\/?(?:bin|sbin)|bin|sbin|boot)\/(?!(?:null|zero)\b)/, // > /敏感目录/... (豁免 null)
 	// 提权组合
 	/\bsudo\s+(?:shutdown|reboot|poweroff|halt|mkfs|dd)\b/,
 ];
