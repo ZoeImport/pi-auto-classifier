@@ -44,11 +44,15 @@ const EXTREME: RegExp[] = [
 	// 停机
 	/\bshutdown\b|\breboot\b|\bpoweroff\b|\bhalt\b/,
 	// git 不可逆
-	/\bgit\s+push\s+(?:-f|--force|--delete)\b|\bgit\s+push\s+--force-with-lease\b/,
+	/\bgit\s+push\s+(?:-f|--force|--delete)\b|\bgit\s+push\s+--force-with-lease\b|\bgit\s+push.*--mirror(?:\s|$)/,
 	/\bgit\s+(?:reset|revert)\s+--hard\b/,
-	/\bgit\s+clean\s+-f+d*x*\b/,
+	/\bgit\s+clean\s+-f+[a-z]*\b/,
 	/\bgit\s+filter-branch\s+--force\b/,
+	/\bgit\s+stash\s+clear\b|\bgit\s+stash\s+drop\s+-f/,
+	/\bgit\s+tag\s+-d\b|\bgit\s+tag\s+--delete\b/,
 	/\bgit\s+branch\s+-D\b/,
+	/\bgit\s+gc\s+--prune/,
+	/\bgit\s+rm\s+-r\s+\\.$/,
 	// 数据库破坏
 	/\b(?:mysql|psql|sqlite3|mongosh|mongo|redis-cli|clickhouse|influx)\b.*\b(?:DROP\s+(?:TABLE|DATABASE|INDEX|SCHEMA|VIEW)|TRUNCATE\b|FLUSHALL\b|FLUSH\s+ALL\b)/,
 	// 下载直接执行（代码执行风险）—— 只在命令头，非引号内（引号被掐，见逻辑）
